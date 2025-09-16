@@ -1,0 +1,24 @@
+﻿@model Brutarie.Models.ViewModels.AlegeCategorieVM
+
+@{
+    ViewData["Title"] = "Pas 1: Alege Categoria";
+}
+
+<form asp-action="AlegeCategorie" method="post">
+    <label for="Categorie">Alege categoria</label>
+    <select asp-for="Categorie" class="form-control" id="Categorie">
+        <option value="">-- selectează --</option>
+        <option value="Panificatie">Panificație</option>
+        <option value="Patiserie">Patiserie</option>
+        <option value="Cofetarie">Cofetărie</option>
+    </select>
+    <span asp-validation-for="Categorie" class="text-danger"></span>
+
+    <br />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Continuă</button>
+    </div>
+</form>
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Revenire la ecranul anterior</a>

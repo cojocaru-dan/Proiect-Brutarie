@@ -1,0 +1,27 @@
+﻿@model Brutarie.Models.ViewModels.AlegeProdusVM
+
+@{
+    ViewData["Title"] = "Pas 2: Alege Produsul";
+}
+
+<h2>Alege Produsul din Categoria: @Model.Categorie</h2>
+
+<form asp-action="AlegeProdus" method="post">
+    <input type="hidden" asp-for="Categorie" />
+
+    <div class="form-group">
+        <label asp-for="ProdusSelectat">Produs</label>
+        <select asp-for="ProdusSelectat" class="form-control" asp-items="@(new SelectList(Model.ProduseDisponibile))">
+            <option value="">-- Selectează --</option>
+        </select>
+        <span asp-validation-for="ProdusSelectat" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Continuă</button>
+    </div>
+</form>
+<br />
+<a asp-action="AlegeCategorie" class="btn btn-secondary">Revenire la ecranul anterior</a>

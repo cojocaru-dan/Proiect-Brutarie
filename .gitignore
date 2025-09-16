@@ -1,0 +1,6 @@
+# Fișiere de build și temporare generate de .NET
+[Bb]in/
+[Oo]bj/
+
+# Fișiere specifice Visual Studio
+.vs/ 

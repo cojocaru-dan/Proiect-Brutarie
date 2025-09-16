@@ -1,0 +1,51 @@
+﻿@model Brutarie.Models.ViewModels.InregistreazaComandaVM
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Înregistrează comandă";
+}
+
+<h2>Înregistrează comandă</h2>
+
+@if (Model.ProduseFaraStoc.Any())
+{
+    <form asp-action="InregistreazaComanda" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="ProdusId">Produs</label>
+            <select asp-for="ProdusId" class="form-control">
+                <option value="">-- Selectează un produs --</option>
+                @foreach (var produs in Model.ProduseFaraStoc)
+                {
+                    <option value="@produs.Id">@produs.Nume (@produs.Categorie)</option>
+                }
+            </select>
+            <span asp-validation-for="ProdusId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Cantitate"></label>
+            <input asp-for="Cantitate" class="form-control" type="number" />
+            <span asp-validation-for="Cantitate" class="text-danger"></span>
+        </div>
+
+        <br />
+        <div class="form-group">
+            <button type="submit" class="btn btn-success">Salvează</button>
+        </div>
+    </form>
+}
+else
+{
+    <hr />
+    <div class="alert alert-info" role="alert">
+        Momentan nu se pot plasa comenzi noi. Toate produsele sunt disponibile în stoc.
+    </div>
+}
+
+<br />
+<a asp-controller="Comenzi" asp-action="Index" class="btn btn-secondary">Revenire la lista de comenzi</a>
+<br />
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Revenire la ecranul anterior</a>

@@ -1,0 +1,43 @@
+﻿@model Brutarie.Models.ViewModels.EliminaProdusVM
+
+@{
+    ViewData["Title"] = "Elimină Produse din Stoc";
+}
+
+<h2>Elimină Produse din Stoc</h2>
+<p>Folosiți această opțiune pentru a elimina din stoc produse deteriorate sau expirate.</p>
+<hr />
+
+<form asp-action="EliminaProdus" method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="ProdusId" class="control-label">Selectați ce produs eliminați</label>
+        <select asp-for="ProdusId" class="form-control">
+            <option value="">-- Selectează un produs --</option>
+            @foreach (var produs in Model.ProduseDisponibile)
+            {
+                <option value="@produs.Id">@produs.Nume (Stoc curent: @produs.Stoc)</option>
+            }
+        </select>
+        <span asp-validation-for="ProdusId" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label asp-for="CantitateDeEliminat" class="control-label">Precizați câte produse eliminați</label>
+        <input asp-for="CantitateDeEliminat" class="form-control" type="number" min="1" />
+        <span asp-validation-for="CantitateDeEliminat" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-danger">Confirmă Eliminarea</button>
+    </div>
+
+</form>
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Revenire la ecranul anterior</a>

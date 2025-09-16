@@ -1,0 +1,42 @@
+﻿@model Brutarie.Models.ViewModels.ModificaPretVM
+
+@{
+    ViewData["Title"] = "Modifică Preț Produs";
+}
+
+<h2>Modifică Preț Produs</h2>
+<hr />
+
+<form asp-action="ModificaPret" method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="ProdusId" class="control-label">Selectați Produsul</label>
+        <select asp-for="ProdusId" class="form-control">
+            <option value="">-- Selectează un produs --</option>
+            @foreach (var produs in Model.ToateProdusele)
+            {
+                <option value="@produs.Id">@produs.Nume (Preț curent: @produs.Pret.ToString("0.00") lei)</option>
+            }
+        </select>
+        <span asp-validation-for="ProdusId" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <label asp-for="PretNou" class="control-label">Introduceți Noul Preț</label>
+        <input asp-for="PretNou" class="form-control" type="number" step="0.01" min="0.01" />
+        <span asp-validation-for="PretNou" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Salvează Noul Preț</button>
+    </div>
+
+</form>
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Revenire la Meniul Principal</a>

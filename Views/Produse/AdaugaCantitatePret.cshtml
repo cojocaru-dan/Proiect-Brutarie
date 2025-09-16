@@ -1,0 +1,40 @@
+﻿@model Brutarie.Models.ViewModels.AdaugaProdusVM
+
+@{
+    ViewData["Title"] = "Pas 3: Adaugă Cantitate și Preț";
+}
+
+<h2>Introdu Detalii pentru: @Model.Produs</h2>
+
+<form asp-action="AdaugaCantitatePret" method="post">
+    <input type="hidden" asp-for="Categorie" />
+    <input type="hidden" asp-for="Produs" />
+
+    <div class="form-group">
+        <label asp-for="Cantitate"></label>
+        <input asp-for="Cantitate" class="form-control" />
+        <span asp-validation-for="Cantitate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Pret"></label>
+        @if (Model.IsPretReadOnly)
+        {
+            <input asp-for="Pret" class="form-control" readonly />
+            <small class="form-text text-muted">Produs existent.</small>
+        }
+        else
+        {
+            <input asp-for="Pret" class="form-control" />
+        }
+        <span asp-validation-for="Pret" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-success">Adaugă Produs</button>
+    </div>
+</form>
+<br />
+<a asp-action="AlegeProdus" asp-route-categorie="@Model.Categorie" class="btn btn-secondary">Revenire la ecranul anterior</a>

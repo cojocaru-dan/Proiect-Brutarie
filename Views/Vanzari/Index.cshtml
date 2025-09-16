@@ -1,0 +1,58 @@
+﻿@model Brutarie.Models.ViewModels.RaportCompletVM
+
+@{
+    ViewData["Title"] = "Stoc și Vânzări";
+}
+
+<h1>Stoc Curent</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nume Produs</th>
+            <th>Categorie</th>
+            <th>Stoc Disponibil</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var produs in Model.ProduseInStoc)
+        {
+        <tr>
+            <td>@produs.Nume</td>
+            <td>@produs.Categorie</td>
+            <td>@produs.Stoc</td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h1>Raport Vânzări</h1>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Produs</th>
+            <th>Preț (lei)</th>
+            <th>Cantitate Vândută</th>
+            <th>Total Încasat (lei)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vanzare in Model.Vanzari)
+        {
+        <tr>
+            <td>@vanzare.Produs?.Nume</td>
+            <td>@vanzare.PretLaVanzare.ToString("0.00")</td>
+            <td>@vanzare.Cantitate</td>
+            <td>@vanzare.Total</td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+<h4 class="text-right">Total General Încasări: <strong>@Model.TotalIncasari lei</strong></h4>
+<br />
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Revenire la ecranul anterior</a>
+

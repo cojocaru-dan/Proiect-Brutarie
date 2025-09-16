@@ -1,0 +1,67 @@
+﻿@model List<Brutarie.Models.Produs>
+
+@{
+    ViewData["Title"] = "Meniu principal";
+}
+
+@if (TempData["MesajFinalNotificareComenzi"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["MesajFinalNotificareComenzi"]
+    </div>
+    <br />
+}
+
+<h3>Produse disponibile în stoc</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Categorie</th>
+            <th>Preț (lei)</th>
+            <th>Stoc</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var produs in Model)
+        {
+            <tr>
+                <td>@produs.Nume</td>
+                <td>@produs.Categorie</td>
+                <td>@produs.Pret</td>
+                <td>@produs.Stoc</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h2>Meniu principal</h2>
+
+<ol class="list-group list-group-numbered">
+    <li class="list-group-item">
+        <a asp-controller="Produse" asp-action="AlegeCategorie">Adaugă produse în stoc</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Produse" asp-action="VindeProduse">Vinde produse</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Produse" asp-action="EliminaProdus">Elimină produse din stoc</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Produse" asp-action="ModificaPret">Modifică Preț</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Comenzi" asp-action="InregistreazaComanda">Înregistrează comenzi</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Comenzi" asp-action="Index">Afișează Comenzi</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Vanzari" asp-action="Index">Afișează stoc și vânzări</a>
+    </li>
+    <li class="list-group-item">
+        <a asp-controller="Home" asp-action="Exit">Închidere program</a>
+    </li>
+</ol>
